@@ -27,6 +27,9 @@ class Config:
     interval_seconds: int = 300
     request_pause_seconds: float = 0.25
     state_path: str = "data/seen.json"
+    target_price_byn: int = 1100
+    max_price_asks: int = 2
+    talk_state_path: str = "data/talks.json"
 
     @property
     def battery_threshold_set(self) -> bool:
@@ -38,6 +41,7 @@ def load_config(path: Path) -> Config:
     search = raw.get("search", {})
     filters = raw.get("filters", {})
     watch = raw.get("watch", {})
+    talk = raw.get("talk", {})
     return Config(
         category=int(search.get("category", 17010)),
         brand=int(search.get("brand", 5)),
@@ -59,6 +63,9 @@ def load_config(path: Path) -> Config:
         interval_seconds=int(watch.get("interval_seconds", 300)),
         request_pause_seconds=float(watch.get("request_pause_seconds", 0.25)),
         state_path=str(watch.get("state_path", "data/seen.json")),
+        target_price_byn=int(talk.get("target_price_byn", 1100)),
+        max_price_asks=int(talk.get("max_price_asks", 2)),
+        talk_state_path=str(talk.get("state_path", "data/talks.json")),
     )
 
 

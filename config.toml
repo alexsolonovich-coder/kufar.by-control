@@ -32,3 +32,10 @@ reject_repaired = true
 interval_seconds = 300
 request_pause_seconds = 0.25
 state_path = "data/seen.json"
+
+[talk]
+# Цель торга: продавец должен согласиться на эту цену или ниже.
+target_price_byn = 1100
+# Сколько раз спрашивать про цену, если продавец не согласился.
+max_price_asks = 2
+state_path = "data/talks.json"
