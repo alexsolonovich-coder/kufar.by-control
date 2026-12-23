@@ -1,0 +1,34 @@
+# Отслеживание новых объявлений iPhone 15 Plus на Kufar.
+# Пороги батареи задайте здесь или флагами командной строки.
+
+[search]
+category = 17010
+brand = 5
+model = 6086
+# used — только б/у. new — только новые. any — оба варианта.
+condition = "used"
+# 0 — вся Беларусь. 1 Брест, 2 Гомель, 3 Гродно, 4 Могилёв, 5 Минская обл., 6 Витебск, 7 Минск.
+region = 0
+price_min_byn = 0
+price_max_byn = 0
+page_size = 50
+
+[filters]
+# Идеальное состояние ищется в заголовке и описании: у Kufar для телефонов есть только «новое» и «б/у».
+require_ideal = true
+# «близкое к идеалу», «почти как новый», «9/10».
+accept_near_ideal = false
+# 0 — порог ещё не задан. Команда watch без порога не запускается.
+battery_min_percent = 0
+battery_max_percent = 100
+# 0 — число циклов не ограничено.
+cycles_max = 0
+require_battery = true
+require_cycles = false
+reject_replaced_battery = false
+reject_repaired = true
+
+[watch]
+interval_seconds = 300
+request_pause_seconds = 0.25
+state_path = "data/seen.json"
