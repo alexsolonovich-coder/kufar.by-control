@@ -17,9 +17,9 @@ page_size = 50
 # Идеальное состояние ищется в заголовке и описании: у Kufar для телефонов есть только «новое» и «б/у».
 require_ideal = true
 # «близкое к идеалу», «почти как новый», «9/10».
-accept_near_ideal = false
-# 0 — порог ещё не задан. Команда watch без порога не запускается.
-battery_min_percent = 0
+accept_near_ideal = true
+# Минимальная ёмкость батареи, %. Команда watch без порога не запускается.
+battery_min_percent = 85
 battery_max_percent = 100
 # 0 — число циклов не ограничено.
 cycles_max = 0
